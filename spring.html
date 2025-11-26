@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de Spring Framework - Reynaldo Rodriguez</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Reynaldo Rodriguez</h1>
+        <p>Página de Resúmenes</p>
+        <nav>
+            <a href="index.html">AJAX</a>
+            <a href="json.html">JSON</a>
+            <a href="xml.html">XML</a>
+            <a href="mvc.html">MVC</a>
+            <a href="spring.html" class="active">SPRING</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>SPRING FRAMEWORK</h2>
+                        <span class="tag framework">Framework Backend</span>
+                    </div>
+
+                    <section class="section intro">
+                        <h3>¿Qué es Spring Framework?</h3>
+                        <p>El Spring Framework es uno de los frameworks más importantes para desarrollar aplicaciones en Java, especialmente en el backend. Su objetivo principal es facilitar la creación de aplicaciones limpias, modulares, seguras y fáciles de mantener.</p>
+                        <p>Spring está compuesto por varios módulos que cubren casi todas las necesidades del desarrollo moderno, como acceso a bases de datos, aplicaciones web, seguridad, microservicios y programación reactiva.</p>
+                    </section>
+
+                    <section class="section ioc">
+                        <h3>Inversión de Control (IoC) e Inyección de Dependencias (DI)</h3>
+                        <p>Una de sus funcionalidades más importantes es la Inversión de Control (IoC). Esto significa que Spring se encarga de crear y administrar los objetos de la aplicación, en lugar de que el programador los instancie manualmente con <code>new</code>. Esto hace el código más ordenado y fácil de modificar.</p>
+                        <p>Relacionado con IoC está la Inyección de Dependencias (DI), que permite que una clase reciba automáticamente sus dependencias sin crearlas, lo que mejora la reutilización y facilita las pruebas.</p>
+                        
+                        <h4>Ejemplo de Inyección de Dependencias (DI)</h4>
+                        <div class="code-block">
+                            <div class="code-header">Servicio y Controlador</div>
+                            <pre><code>// Servicio
+@Service
+public class StudentService {
+    public String getStudent() {
+        return "Ana Pérez";
+    }
+}
+
+// Controlador
+@RestController
+public class StudentController {
+    
+    @Autowired
+    private StudentService service; // Spring inyecta la dependencia
+    
+    @GetMapping("/student")
+    public String mostrarEstudiante() {
+        return service.getStudent();
+    }
+}</code></pre>
+                        </div>
+                    </section>
+                    
+                    <section class="section mvc">
+                        <h3>Spring MVC / API REST</h3>
+                        <p>Otra funcionalidad clave de Spring es Spring MVC, que permite crear aplicaciones web usando el patrón Modelo–Vista–Controlador. Con este módulo, podemos crear endpoints HTTP y APIs REST de forma muy sencilla. Spring se encarga de recibir las solicitudes, pasarlas a los controladores y devolver respuestas al cliente.</p>
+                        
+                        <h4>Ejemplo simple de API REST</h4>
+                        <div class="code-block">
+                            <pre><code>@RestController
+@RequestMapping("/api")
+public class HolaController {
+    
+    @GetMapping("/hola")
+    public String saludo() {
+        return "Hola desde Spring MVC";
+    }
+}</code></pre>
+                        </div>
+                        <p>Si el usuario entra a <code>http://localhost:8080/api/hola</code>, Spring devuelve el mensaje en formato texto o JSON.</p>
+                    </section>
+
+                    <section class="section boot">
+                        <h3>Ejemplo de aplicación con Spring Boot</h3>
+                        <div class="code-block">
+                            <pre><code>@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}</code></pre>
+                        </div>
+                        <p>Con esto, Spring levanta un servidor web listo para manejar peticiones.</p>
+                    </section>
+
+                    <section class="section data-jpa">
+                        <h3>Spring Data JPA (CRUD automático)</h3>
+                        <p>Spring Data JPA permite crear automáticamente las operaciones CRUD (Crear, Leer, Actualizar, Eliminar) para bases de datos sin escribir consultas SQL.</p>
+                        <h4>Ejemplo de Repositorio</h4>
+                        <div class="code-block">
+                            <pre><code>@Repository
+public interface EstudianteRepository extends JpaRepository&lt;Estudiante, Long&gt; {
+}</code></pre>
+                        </div>
+                        <p>Spring crea automáticamente:</p>
+                        <ul class="checklist">
+                            <li>Guardar registros</li>
+                            <li>Listarlos</li>
+                            <li>Eliminarlos</li>
+                            <li>Actualizarlos</li>
+                            <li>Buscar por ID</li>
+                        </ul>
+                    </section>
+
+                    <section class="section security">
+                        <h3>Spring Security (Autenticación)</h3>
+                        <p>Permite configurar la seguridad de la aplicación. Con esto, cada endpoint de la aplicación pedirá usuario y contraseña.</p>
+                        <h4>Ejemplo de configuración básica</h4>
+                        <div class="code-block">
+                            <pre><code>@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+                .httpBasic();
+        return http.build();
+    }
+}</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="section webflux">
+                        <h3>WebFlux (Programación Reactiva)</h3>
+                        <p>Este módulo permite la programación reactiva.</p>
+                        <h4>Ejemplo de WebFlux</h4>
+                        <div class="code-block">
+                            <pre><code>@RestController
+public class ReactiveController {
+    
+    @GetMapping("/reactivo")
+    public Mono&lt;String&gt; mensaje() {
+        return Mono.just("Respuesta reactiva con WebFlux");
+    }
+}</code></pre>
+                        </div>
+                        <p>Este tipo de programación es ideal para microservicios y aplicaciones modernas.</p>
+                    </section>
+                    
+                    <section class="section aditional">
+                        <h3>Otras Funcionalidades Clave</h3>
+                        <ul class="checklist">
+                            <li>Integración: Facilita la creación de aplicaciones web y la integración con otros sistemas (Kafka, RabbitMQ), servicios REST externos, WebSockets y servicios en la nube.</li>
+                            <li>Testing: Incluye herramientas potentes para realizar pruebas unitarias y de integración usando anotaciones y simulaciones de componentes.</li>
+                            <li>Manejo de Transacciones: Proporciona un excelente manejo de transacciones mediante la anotación <code>@Transactional</code>, que permite asegurar que operaciones críticas sobre la base de datos se realicen correctamente y se reviertan en caso de error.</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Reynaldo Rodriguez. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen del Modelo MVC - Reynaldo Rodriguez</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Reynaldo Rodriguez</h1>
+        <p>Página de Resúmenes</p>
+        <nav>
+            <a href="index.html">AJAX</a>
+            <a href="json.html">JSON</a>
+            <a href="xml.html">XML</a>
+            <a href="mvc.html" class="active">MVC</a>
+            <a href="spring.html">SPRING</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Resumen del Modelo MVC</h2>
+                        <span class="tag patron">Patrón de Diseño</span>
+                    </div>
+
+                    <section class="section intro">
+                        <h3>Patrón de Diseño MVC</h3>
+                        <p>El Modelo MVC (Modelo-Vista-Controlador) es un patrón de diseño que se utiliza para organizar el código de una aplicación de forma más ordenada. MVC divide la aplicación en tres partes: el Modelo, la Vista y el Controlador.</p>
+                        <p>Cada una tiene una función distinta, lo que permite que el código sea más claro, fácil de mantener y más sencillo de trabajar en equipo.</p>
+                    </section>
+
+                    <section class="section modelo">
+                        <h3>1. El Modelo (Model)</h3>
+                        <p>Es la parte encargada de manejar los datos y la lógica del programa. Aquí se realizan las operaciones relacionadas con la información, como conectarse a la base de datos, guardar datos, buscarlos o actualizarlos.</p>
+                        <p>El Modelo no tiene nada que ver con la interfaz ni con lo que ve el usuario; simplemente se enfoca en los datos.</p>
+                        
+                        <div class="code-block">
+                            <div class="code-header">Ejemplo: studentModel.js (Lógica de Datos)</div>
+                            <pre><code>// studentModel.js
+const students = ["Ana", "Carlos", "Luis"];
+function obtenerEstudiantes() {
+    return students;
+}
+module.exports = { obtenerEstudiantes };</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="section vista">
+                        <h3>2. La Vista (View)</h3>
+                        <p>Es la parte que el usuario puede ver e interactuar con ella. Incluye la interfaz gráfica: formularios, tablas, botones, pantallas, etc.</p>
+                        <p>Su único propósito es mostrar la información que recibe, sin preocuparse por cómo fue obtenida o procesada. Es decir, la Vista solo se dedica a presentar los datos.</p>
+                        <div class="code-block">
+                            <div class="code-header">Ejemplo: Uso de la Vista por el Controlador</div>
+                            <pre><code>// studentController.js
+const Model = require("./studentModel");
+function mostrarEstudiantes(req, res) {
+  const lista = Model.obtenerEstudiantes();
+  res.render("studentsView", { estudiantes: lista }); // La Vista recibe 'lista' para mostrar
+}
+module.exports = { mostrarEstudiantes };</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="section controlador">
+                        <h3>3. El Controlador (Controller)</h3>
+                        <p>Actúa como intermediario entre la Vista y el Modelo. Recibe las acciones del usuario, como hacer clic en un botón o enviar un formulario.</p>
+                        <p>Luego, el Controlador decide qué hacer: si necesita datos, se los pide al Modelo; y cuando los recibe, se los envía a la Vista para que sean mostrados. El Controlador coordina el funcionamiento del Modelo y la Vista.</p>
+                        
+                        <div class="code-block">
+                            <div class="code-header">Ejemplo: studentController.js (Intermediario)</div>
+                            <pre><code>// studentController.js
+const Model = require("./studentModel");
+function mostrarEstudiantes(req, res) {
+    const lista = Model.obtenerEstudiantes(); // 1. Pide datos al Modelo
+    res.render("studentsView", { estudiantes: lista }); // 2. Envía datos a la Vista
+}
+module.exports = { mostrarEstudiantes };</code></pre>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Reynaldo Rodriguez. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de XML y su Uso - Reynaldo Rodriguez</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Reynaldo Rodriguez</h1>
+        <p>Página de Resúmenes</p>
+        <nav>
+            <a href="index.html">AJAX</a>
+            <a href="json.html">JSON</a>
+            <a href="xml.html" class="active">XML</a>
+            <a href="mvc.html">MVC</a>
+            <a href="spring.html">SPRING</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Resumen de XML y su Uso</h2>
+                        <span class="tag formato">Formato de Datos</span>
+                    </div>
+
+                    <section class="section intro">
+                        <h3>¿Qué es XML?</h3>
+                        <p>XML (eXtensible Markup Language) es un lenguaje de marcado diseñado para almacenar y transportar datos de forma estructurada y legible tanto para humanos como para máquinas.</p>
+                        <p>Fue creado para ser autoexplicativo y flexible, permitiendo definir etiquetas personalizadas según las necesidades del usuario.</p>
+                    </section>
+
+                    <section class="section caracteristicas">
+                        <h3>Características Principales</h3>
+                        <ul class="checklist">
+                            <li>Extensible: Puedes crear tus propias etiquetas.</li>
+                            <li>Autodescriptivo: Los datos se explican por sí mismos mediante las etiquetas.</li>
+                            <li>Independiente de plataforma: Funciona en cualquier sistema operativo.</li>
+                            <li>Estructura jerárquica: Los datos se organizan en forma de árbol.</li>
+                            <li>Separación de datos y presentación: XML se enfoca solo en los datos, no en cómo mostrarlos.</li>
+                        </ul>
+                    </section>
+
+                    <section class="section usos">
+                        <h3>Usos Comunes de XML</h3>
+                        <ul class="checklist">
+                            <li>Intercambio de datos entre diferentes sistemas y aplicaciones.</li>
+                            <li>Archivos de configuración en aplicaciones y servidores.</li>
+                            <li>Servicios web (SOAP, REST APIs).</li>
+                            <li>Almacenamiento de documentos estructurados.</li>
+                            <li>Formatos de archivo como SVG, RSS, DOCX.</li>
+                            <li>Bases de datos XML nativas.</li>
+                        </ul>
+                    </section>
+                    
+                    <section class="section ejemplo">
+                        <h3>Ejemplo Práctico</h3>
+                        <div class="code-block">
+                            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;productos&gt;
+    &lt;producto id="01"&gt;
+        &lt;nombre&gt;Laptop Lenovo&lt;/nombre&gt;
+        &lt;precio&gt;50000&lt;/precio&gt;
+        &lt;stock&gt;15&lt;/stock&gt;
+    &lt;/producto&gt;
+    
+    &lt;producto id="02"&gt;
+        &lt;nombre&gt;Mouse Inalámbrico&lt;/nombre&gt;
+        &lt;precio&gt;800&lt;/precio&gt;
+        &lt;stock&gt;40&lt;/stock&gt;
+    &lt;/producto&gt;
+&lt;/productos&gt;</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="section ventajas">
+                        <h3>Ventajas de XML</h3>
+                        <ul class="checklist">
+                            <li>Formato estándar y ampliamente adoptado.</li>
+                            <li>Legible para humanos y máquinas.</li>
+                            <li>Validación mediante esquemas (XSD, DTD).</li>
+                            <li>Flexible y escalable.</li>
+                            <li>Excelente para datos estructurados complejos.</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Reynaldo Rodriguez. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

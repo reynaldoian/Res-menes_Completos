@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de JSON y su uso - Reynaldo Rodriguez</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Reynaldo Rodriguez</h1>
+        <p>Página de Resúmenes</p>
+        <nav>
+            <a href="index.html">AJAX</a>
+            <a href="json.html" class="active">JSON</a>
+            <a href="xml.html">XML</a>
+            <a href="mvc.html">MVC</a>
+            <a href="spring.html">SPRING</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Resumen de JSON y su uso</h2>
+                        <span class="tag formato">Formato de Datos</span>
+                    </div>
+
+                    <section class="section intro">
+                        <h3>¿Qué es JSON?</h3>
+                        <p>JSON (JavaScript Object Notation) es un formato ligero de intercambio de datos.</p>
+                        <p>Se utiliza para almacenar, transmitir y estructurar información de manera simple y legible tanto para humanos como para sistemas.</p>
+                        <h4>Es uno de los formatos más usados en:</h4>
+                        <ul class="checklist">
+                            <li>APIs</li>
+                            <li>Aplicaciones web y móviles</li>
+                            <li>Bases de datos NoSQL (como MongoDB)</li>
+                            <li>Configuraciones de aplicaciones</li>
+                            <li>Comunicación entre servicios</li>
+                        </ul>
+                    </section>
+
+                    <section class="section caracteristicas">
+                        <h3>Características Principales</h3>
+                        <ul class="checklist">
+                            <li>Basado en texto.</li>
+                            <li>Fácil de leer y escribir.</li>
+                            <li>Compatible con casi todos los lenguajes de programación.</li>
+                            <li>Usa pares clave : valor.</li>
+                            <li>Soporta estructuras como:
+                                <ul>
+                                    <li>Objetos `{ }`</li>
+                                    <li>Arreglos `[ ]`</li>
+                                    <li>Cadenas, números, booleanos y `null`.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </section>
+                    
+                    <section class="section estructura">
+                        <h3>Estructura básica de JSON</h3>
+                        <p>Un JSON se compone principalmente de:</p>
+                        
+                        <div class="code-block">
+                            <div class="code-header">Objeto</div>
+                            <pre><code>{
+"clave": "valor"
+}</code></pre>
+                        </div>
+                        
+                        <div class="code-block">
+                            <div class="code-header">Arreglo</div>
+                            <pre><code>[
+  "valor1",
+  "valor2"
+]</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="section ejemplo_practico">
+                        <h3>Ejemplo práctico de JSON</h3>
+                        <p>Supongamos que queremos representar la información de un estudiante:</p>
+                        <div class="code-block">
+                            <pre><code>{
+  "nombre": "María López",
+  "edad": 21,
+  "estudiante_activo": true,
+  "cursos": ["Matemáticas", "Programación", "Estadística"],
+  "direccion": {
+    "ciudad": "Santo Domingo",
+    "pais": "República Dominicana"
+  }
+}</code></pre>
+                        </div>
+                    </section>
+                    
+                    <section class="section usos">
+                        <h3>¿Para qué sirve JSON?</h3>
+
+                        <h4>1. Enviar datos entre cliente y servidor</h4>
+                        <p>Un backend responde a un frontend con JSON:</p>
+                        <div class="code-block">
+                            <pre><code>{
+  "status": "ok",
+  "mensaje": "Datos recibidos"
+}</code></pre>
+                        </div>
+
+                        <h4>2. Guardar configuraciones</h4>
+                        <p>Muchos sistemas usan archivos `.json` para configuraciones:</p>
+                        <div class="code-block">
+                            <pre><code>{
+  "theme": "dark",
+  "language": "es"
+}</code></pre>
+                        </div>
+
+                        <h4>3. Almacenar datos en bases de datos NoSQL</h4>
+                        <p>Ejemplo de documento en MongoDB:</p>
+                        <div class="code-block">
+                            <pre><code>{
+  "producto": "Teclado",
+  "precio": 45.99,
+  "stock": 150
+}</code></pre>
+                        </div>
+
+                        <h4>4. API REST</h4>
+                        <p>Las APIs modernas usan JSON para enviar respuestas:</p>
+                        <div class="code-block">
+                            <pre><code>{
+ "usuario_id": 103,
+  "rol": "administrador"
+}</code></pre>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Reynaldo Rodriguez. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
